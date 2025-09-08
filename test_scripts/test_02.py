@@ -21,14 +21,10 @@ data_folder = os.path.join(project_dir, "test_data")
 context = gx.get_context()
 
 data_source_name = "data_source_02"
-data_source = context.data_sources.add_pandas_filesystem(
-    name=data_source_name, base_directory=data_folder
-)
+data_source = context.data_sources.add_pandas_filesystem(name=data_source_name, base_directory=data_folder)
 
 asset_name = "data_asset_02"
-data_asset = data_source.add_csv_asset(
-    name=asset_name, glob_directive="*_02.csv"
-)
+data_asset = data_source.add_csv_asset(name=asset_name, glob_directive="*_02.csv")
 
 batch_request = data_asset.build_batch_request()
 batch = data_asset.get_batch(batch_request)

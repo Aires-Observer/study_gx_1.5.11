@@ -1,6 +1,12 @@
 -i https://pypi.tuna.tsinghua.edu.cn/simple
+# python==3.9.6
 pyspark==3.5.6
 great-expectations==1.5.11
 pandas==2.1.4
 tabulate==0.9.0
 pendulum==3.1.0
+# setuptools==80.9.0 
+# 解决没有distutils的问题，Great Expectations 在校验 Spark DataFrame 时
+# 会调用 toPandas() 把部分数据转为 pandas DataFrame（比如生成“unexpected values”列表）
+# toPandas() 内部会用 from distutils.version import LooseVersion 检查 pandas 版本
+# Python 3.12 环境默认不再自带 distutils
