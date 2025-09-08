@@ -1,0 +1,262 @@
+{
+  "success": false,
+  "results": [
+    {
+      "success": false,
+      "expectation_config": {
+        "type": "expect_column_values_to_not_be_null",
+        "kwargs": {
+          "batch_id": "pandas_source_05-#ephemeral_pandas_asset",
+          "column": "payment_method"
+        },
+        "meta": {},
+        "id": "ea63dff6-8edc-4b31-84fb-300697a91726",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 30,
+        "unexpected_count": 4,
+        "unexpected_percent": 13.333333333333334,
+        "partial_unexpected_list": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "partial_unexpected_counts": [
+          {
+            "value": null,
+            "count": 4
+          }
+        ],
+        "partial_unexpected_index_list": [
+          1,
+          11,
+          17,
+          26
+        ]
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    },
+    {
+      "success": true,
+      "expectation_config": {
+        "type": "expect_column_values_to_be_between",
+        "kwargs": {
+          "batch_id": "pandas_source_05-#ephemeral_pandas_asset",
+          "column": "product_id",
+          "min_value": 100.0,
+          "max_value": 200.0
+        },
+        "meta": {},
+        "id": "021d30b5-c5c0-4180-9e18-b8de5f729f95",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 30,
+        "unexpected_count": 0,
+        "unexpected_percent": 0.0,
+        "partial_unexpected_list": [],
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_percent_total": 0.0,
+        "unexpected_percent_nonmissing": 0.0,
+        "partial_unexpected_counts": [],
+        "partial_unexpected_index_list": []
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    },
+    {
+      "success": false,
+      "expectation_config": {
+        "type": "expect_column_values_to_be_specific_day",
+        "kwargs": {
+          "batch_id": "pandas_source_05-#ephemeral_pandas_asset",
+          "column": "order_date",
+          "day_of_week": 1
+        },
+        "meta": {},
+        "id": "3f05437e-3ac2-4333-ad58-691de2b89681",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 30,
+        "unexpected_count": 28,
+        "unexpected_percent": 93.33333333333333,
+        "partial_unexpected_list": [
+          "2025-05-01",
+          "2024-12-01",
+          "2025-07-08",
+          "2024-12-10",
+          "2024-10-23",
+          "2025-04-06",
+          "2024-11-09",
+          "2025-04-11",
+          "2025-03-14",
+          "2024-11-14",
+          "2025-07-05",
+          "2025-01-19",
+          "2025-04-02",
+          "2025-06-13",
+          "2025-05-09",
+          "2024-09-07",
+          "2025-03-19",
+          "2024-12-28",
+          "2024-10-25",
+          "2024-10-03"
+        ],
+        "missing_count": 0,
+        "missing_percent": 0.0,
+        "unexpected_percent_total": 93.33333333333333,
+        "unexpected_percent_nonmissing": 93.33333333333333,
+        "partial_unexpected_counts": [
+          {
+            "value": "2024-09-07",
+            "count": 1
+          },
+          {
+            "value": "2024-10-03",
+            "count": 1
+          },
+          {
+            "value": "2024-10-23",
+            "count": 1
+          },
+          {
+            "value": "2024-10-25",
+            "count": 1
+          },
+          {
+            "value": "2024-11-09",
+            "count": 1
+          },
+          {
+            "value": "2024-11-14",
+            "count": 1
+          },
+          {
+            "value": "2024-12-01",
+            "count": 1
+          },
+          {
+            "value": "2024-12-10",
+            "count": 1
+          },
+          {
+            "value": "2024-12-28",
+            "count": 1
+          },
+          {
+            "value": "2025-01-19",
+            "count": 1
+          },
+          {
+            "value": "2025-03-14",
+            "count": 1
+          },
+          {
+            "value": "2025-03-19",
+            "count": 1
+          },
+          {
+            "value": "2025-04-02",
+            "count": 1
+          },
+          {
+            "value": "2025-04-06",
+            "count": 1
+          },
+          {
+            "value": "2025-04-11",
+            "count": 1
+          },
+          {
+            "value": "2025-05-01",
+            "count": 1
+          },
+          {
+            "value": "2025-05-09",
+            "count": 1
+          },
+          {
+            "value": "2025-06-13",
+            "count": 1
+          },
+          {
+            "value": "2025-07-05",
+            "count": 1
+          },
+          {
+            "value": "2025-07-08",
+            "count": 1
+          }
+        ],
+        "partial_unexpected_index_list": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21
+        ]
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    }
+  ],
+  "suite_name": "suite_05",
+  "suite_parameters": {},
+  "statistics": {
+    "evaluated_expectations": 3,
+    "successful_expectations": 1,
+    "unsuccessful_expectations": 2,
+    "success_percent": 33.33333333333333
+  },
+  "meta": {
+    "great_expectations_version": "1.5.11",
+    "batch_spec": {
+      "batch_data": "PandasDataFrame"
+    },
+    "batch_markers": {
+      "ge_load_time": "20250908T070023.890618Z",
+      "pandas_data_fingerprint": "482326adc1eeb72563a8127e0fe42753"
+    },
+    "active_batch_definition": {
+      "datasource_name": "pandas_source_05",
+      "data_connector_name": "fluent",
+      "data_asset_name": "#ephemeral_pandas_asset",
+      "batch_identifiers": {
+        "dataframe": "<DATAFRAME>"
+      }
+    }
+  },
+  "id": null
+}

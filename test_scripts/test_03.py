@@ -29,7 +29,7 @@ data_asset = data_source.add_csv_asset(name=asset_name, glob_directive="*_02.csv
 
 batch_request = data_asset.build_batch_request()
 batch = data_asset.get_batch(batch_request)
-print("进行校验的batch:\n", batch.data.dataframe.show(5))
+print("进行校验的batch:\n", batch.data.dataframe.show())
 
 suite_name = "suite_03"
 suite = context.suites.add(gx.ExpectationSuite(name=suite_name))
@@ -57,9 +57,3 @@ validation_results = batch.validate(suite, result_format=result_format)
 validation_results_dir = os.path.join(os.path.dirname(current_dir), "validation_results")
 with open(os.path.join(validation_results_dir, "validation_results_03.json"), "w") as f:
     f.write(str(validation_results))
-
-# TODO 如何避免目录下所有文件读成一个asset, glob_directive参数
-# TODO 读取不同的数据源，minio 数据库等
-# TODO 结合expect_column_values_to_not_be_null
-# TODO row_condition的使用
-# TODO 如何让配置不止保存在内存中
