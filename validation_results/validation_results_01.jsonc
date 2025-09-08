@@ -1,0 +1,286 @@
+{
+  "success": false, // 整体验证结果, 表示是否所有期望规则都通过
+  "results": [ // 每个期望规则的验证结果列表, 每个元素就是一条规则的验证结果详情
+    {
+      "success": false, // 期望验证结果
+      "expectation_config": { // 期望的配置
+        "type": "expect_column_values_to_match_regex", // 期望类
+        "kwargs": {
+          "batch_id": "data_source_01-data_asset_01", // 表示本次校验批次的唯一标识符
+          "column": "payment_method", // 期望校验的字段
+          "regex": "^.*_.*$" // 该期望的特定参数
+        },
+        "meta": {}, // 期望的说明、标签、备注等
+        "id": "12223af3-a9a1-4d48-b8c2-48f6d6085879", // 该期望实例的唯一标识符
+        "severity": "critical" // 标记本条规则的严重等级
+      },
+      "result": { // 期望验证结果
+        "element_count": 30, // 验证数据的总行数
+        "unexpected_count": 20, // 验证中不符合期望的行数
+        "unexpected_percent": 76.92307692307693, // 不符合期望的行数占验证总行数的百分比
+        "partial_unexpected_list": [ // 不符合期望的部分值列表
+          "paypal",
+          "cash",
+          "cash",
+          "paypal",
+          "paypal",
+          "paypal",
+          "paypal",
+          "cash",
+          "cash",
+          "cash",
+          "cash",
+          "cash",
+          "paypal",
+          "cash",
+          "paypal",
+          "paypal",
+          "cash",
+          "paypal",
+          "paypal",
+          "cash"
+        ],
+        "unexpected_index_column_names": [
+          "order_id"
+        ],
+        "missing_count": 4, // 验证中缺失值的行数，对于该期望空值不算unexpected
+        "missing_percent": 13.333333333333334, // 验证中缺失值的行数占验证总行数的百分比
+        "unexpected_percent_total": 66.66666666666666, // 总计不符合期望的行数占总行数的百分比
+        "unexpected_percent_nonmissing": 76.92307692307693, // 不符合期望的行数占非缺失总行数的百分比
+        "partial_unexpected_counts": [ // 不符合期望的部分值及其出现次数
+          {
+            "value": "cash",
+            "count": 10
+          },
+          {
+            "value": "paypal",
+            "count": 10
+          }
+        ],
+        "partial_unexpected_index_list": [ // 不符合期望的部分值对应的行索引列表
+          {
+            "payment_method": "paypal",
+            "order_id": 1004
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1005
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1007
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1008
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1009
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1011
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1013
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1014
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1015
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1016
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1017
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1021
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1022
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1023
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1024
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1025
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1026
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1028
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1029
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1030
+          }
+        ],
+        "unexpected_list": [ // 不符合期望的完整值列表
+          "paypal",
+          "cash",
+          "cash",
+          "paypal",
+          "paypal",
+          "paypal",
+          "paypal",
+          "cash",
+          "cash",
+          "cash",
+          "cash",
+          "cash",
+          "paypal",
+          "cash",
+          "paypal",
+          "paypal",
+          "cash",
+          "paypal",
+          "paypal",
+          "cash"
+        ],
+        "unexpected_index_list": [ // 不符合期望的值对应的完整行索引列表
+          {
+            "payment_method": "paypal",
+            "order_id": 1004
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1005
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1007
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1008
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1009
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1011
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1013
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1014
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1015
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1016
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1017
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1021
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1022
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1023
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1024
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1025
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1026
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1028
+          },
+          {
+            "payment_method": "paypal",
+            "order_id": 1029
+          },
+          {
+            "payment_method": "cash",
+            "order_id": 1030
+          }
+        ],
+        "unexpected_index_query": "df.filter(items=[3, 4, 6, 7, 8, 10, 12, 13, 14, 15, 16, 20, 21, 22, 23, 24, 25, 27, 28, 29], axis=0)"
+      },
+      "meta": {}, // 本次校验结果的附加信息
+      "exception_info": { // 异常信息
+        "raised_exception": false, // 是否抛出异常
+        "exception_traceback": null, // 自定义的异常信息内容
+        "exception_message": null // 运行中抛出的异常信息
+      }
+    }
+  ],
+  "suite_name": "suite_01",
+  "suite_parameters": {},
+  "statistics": { // 统计信息, 包括期望规则的总数、成功数、失败数等
+    "evaluated_expectations": 22, // 评估的期望规则总数
+    "successful_expectations": 13, // 成功的期望规则数
+    "unsuccessful_expectations": 9, // 失败的期望规则数
+    "success_percent": 59.09090909090909 // 成功的期望规则占总数的百分比
+  },
+  "meta": { // 本次校验结果的附加信息
+    "great_expectations_version": "1.5.11", // 使用的GX版本
+    "batch_spec": {
+      "path": "D:\\Learning Hub\\study_gx_1.5.11\\test_data\\test_data_01.csv",
+      "reader_method": "read_csv",
+      "reader_options": {}
+    },
+    "batch_markers": { // 批处理标记, 用于标识批处理的元数据
+      "ge_load_time": "20250906T070407.691410Z",
+      "pandas_data_fingerprint": "482326adc1eeb72563a8127e0fe42753"
+    },
+    "active_batch_definition": {
+      "datasource_name": "data_source_01",
+      "data_connector_name": "fluent",
+      "data_asset_name": "data_asset_01",
+      "batch_identifiers": {
+        "path": "test_data_01.csv"
+      },
+      "batching_regex": "(?P<path>.*)"
+    }
+  },
+  "id": null
+}
