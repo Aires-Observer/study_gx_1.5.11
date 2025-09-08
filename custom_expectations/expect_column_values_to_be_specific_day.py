@@ -4,6 +4,7 @@ from great_expectations.execution_engine import PandasExecutionEngine, SparkDFEx
 from great_expectations.expectations.metrics import ColumnMapMetricProvider, column_condition_partial
 import pyspark.sql.functions as F
 from pyspark.sql.column import Column as SparkColumn
+# from pydantic.v1 import BaseModel
 
 class ColumnValuesIsSpecificDay(ColumnMapMetricProvider):
     condition_metric_name = "column_values.is_specific_day"
@@ -64,10 +65,10 @@ class ExpectColumnValuesToBeSpecificDay(ColumnMapExpectation):
         expect_column_values_to_be_specific_day(column="date_column", day_of_month=31)
         expect_column_values_to_be_specific_day(column="date_column", day_of_week=1)
     """
+    column: str
+    day_of_month: int = None
+    day_of_week: int = None
+    mostly: float = 1.0
+
     map_metric = "column_values.is_specific_day"
     success_keys = ("mostly", "day_of_month", "day_of_week")
-    default_kwarg_values = {
-        "mostly": 1.0,
-        "day_of_month": None,
-        "day_of_week": None
-    }

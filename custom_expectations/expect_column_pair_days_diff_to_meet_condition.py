@@ -65,15 +65,16 @@ class ExpectColumnPairDaysDiffToMeetCondition(ColumnPairMapExpectation):
         expect_column_pair_days_diff_to_meet_condition(column_A="product_date", column_B="order_date", operator=">", days=-3)
         验证product_date的日期是否大于order_date的3天前的日期
     """
-    map_metric = "column_values.days_diff_meet_condition"
-    success_keys = ("mostly", "column_A", "column_B", "operator", "days", "ignore_row_if") 
-    # 声明哪些参数影响验证逻辑和结果所以也需要 ignore_row_if 否则会参数丢失变成 None
-    default_kwarg_values = {
-        "mostly": 1.0,
-        "operator": "==",
-        "days": 0,
-        "ignore_row_if": "either_value_is_missing" # 多列验证时原本默认的ignore_row_if=None会报错
-    }
+    column_A: str
+    column_B: str
+    operator: str = "=="
+    days: int = 0
+    mostly: float = 1.0
+    ignore_row_if: str = "either_value_is_missing" # 多列验证时原本默认的ignore_row_if=None会报错
     # both_values_are_missing 只有当两列的值都缺失（为空或NaN）时才跳过该行
     # either_value_is_missing 只要任意一列的值缺失（为空或NaN）就跳过该行
     # neither 不跳过任何行，即使有缺失值也参与验证
+
+    map_metric = "column_values.days_diff_meet_condition"
+    success_keys = ("mostly", "column_A", "column_B", "operator", "days", "ignore_row_if") 
+    # 声明哪些参数影响验证逻辑和结果所以也需要 ignore_row_if 否则会参数丢失变成 None

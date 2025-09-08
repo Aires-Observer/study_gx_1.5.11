@@ -1,72 +1,95 @@
-import great_expectations as gx
-import pandas as pd
+import great_expectations as gx # great_expectations==1.5.11
+import great_expectations.expectations as gxe
 import os
 
+###################################
+#   读取本地的CSV文件进行数据验证   #
+###################################
 current_dir = os.path.dirname(os.path.realpath(__file__))
-test_data_dir = os.path.join(os.path.dirname(current_dir), "test_data")
-validation_result_dir = os.path.join(os.path.dirname(current_dir), "validation_result")
-# 1. 读取测试数据
-df = pd.read_csv(os.path.join(test_data_dir, "test_data_01.csv"))
-# GX支持pandas DataFrame、spark DataFrame、SQL数据库表、CSV、Parquet文件或自定义Batch作为数据源
-print(df.to_markdown())
+data_folder = os.path.join(os.path.dirname(current_dir), "test_data")
 
-# 2. 用 gx.from_pandas(df) 创建 GX DataFrame
-gx_df = gx.from_pandas(df)
-# 使用gx.from_pandas()方法将pandas DataFrame转换为GX DataFrame对象
-# 转换后的GX DataFrame对象可以使用GX的校验方法, 相当于升级了原本的普通DataFrame
+# 1. 获取GX context
+context = gx.get_context()
 
-# 3. 添加期望规则
-# 这里的作用是为gx_df添加校验规则, 但不会立即对数据进行校验
+# 2. 创建本地文件数据源，这里使用本地目录作为数据源
+data_source_name = "data_source_01"
+data_source = context.data_sources.add_pandas_filesystem(
+    name=data_source_name, base_directory=data_folder
+)
 
-# 3.1 列存在性与列类型
-gx_df.expect_column_to_exist("order_id", result_format="COMPLETE")
-gx_df.expect_column_to_exist("pay_date", result_format="COMPLETE")
-gx_df.expect_column_values_to_be_of_type("order_id", "int64", result_format="COMPLETE")
-gx_df.expect_column_values_to_be_of_type("order_date", "int64", result_format="COMPLETE")
+# 3. 创建数据资产
+asset_name = "data_asset_01"
+data_asset = data_source.add_csv_asset(
+    name=asset_name, glob_directive="*_01.csv"
+) # glob_directive参数用于指定文件名匹配模式
+# 如果不使用 glob_directive，默认值为 "*.csv"，匹配所有CSV文件
+# 数据源目录下的所有文件都会被纳入数据资产，但是使用get_batch时只会读取第一个文件的数据
 
-# 3.2 空值与唯一性
-gx_df.expect_column_values_to_not_be_null("price", result_format="COMPLETE")
-gx_df.expect_column_values_to_not_be_null("payment_method", result_format="COMPLETE")
-gx_df.expect_column_values_to_be_unique("order_id", result_format="COMPLETE")
-gx_df.expect_column_values_to_be_unique("status", result_format="COMPLETE")
+# 4. 创建批处理请求
+batch_request = data_asset.build_batch_request()
+batch = data_asset.get_batch(batch_request)
+print("进行校验的batch:\n", batch.data.dataframe.head())
 
-# 3.3 数据范围
-# 在0.18.2版本的GX中对同一列验证同一条规则，即使参数不一致输出的json中仍然只有一条结果
-gx_df.expect_column_values_to_be_between("product_id", min_value=100, max_value=200)
-# 每个期望规则都有result_format参数可以指定验证结果的输出格式，用于控制result的详细程度，默认是BASIC
-gx_df.expect_column_values_to_be_between("price", min_value=200, result_format="SUMMARY")
-gx_df.expect_column_values_to_be_between("discount", min_value=0.2, result_format="COMPLETE")
-gx_df.expect_column_mean_to_be_between("product_id", min_value=10, max_value=200)
-gx_df.expect_column_mean_to_be_between("price", max_value=20)
+# 5. 创建期望套件
+suite_name = "suite_01"
+suite = context.suites.add(gx.ExpectationSuite(name=suite_name))
 
-# 3.4 集合与成员
-gx_df.expect_column_values_to_be_in_set("status", ["paid", "pending", "cancelled", "refunded"])
-gx_df.expect_column_values_to_be_in_set("payment_method", ["credit_card", "paypal", "bank_transfer", "cash"])
-gx_df.expect_column_values_to_not_be_in_set("city", ["Passed", "Failed"])
-gx_df.expect_column_values_to_not_be_in_set("status", ["paid", "pending", "cancelled", "refunded"])
+# 6. 向套件添加多种期望，这里演示部分内置期望，可用期望可以在gxe模块中找到
+# 可以单独对每个期望设置result_format, 默认是"BASIC"
+expectations = [
+    # 6.1 列存在性与列类型
+    gxe.ExpectColumnToExist(column="order_id"),
+    gxe.ExpectColumnToExist(column="pay_date"),
+    gxe.ExpectColumnValuesToBeOfType(column="order_id", type_="int64"),
+    gxe.ExpectColumnValuesToBeOfType(column="order_date", type_="int64"),
+    # 6.2 非空与唯一性
+    gxe.ExpectColumnValuesToNotBeNull(column="price"),
+    gxe.ExpectColumnValuesToNotBeNull(column="payment_method"),
+    gxe.ExpectColumnValuesToBeUnique(column="order_id"),
+    gxe.ExpectColumnValuesToBeUnique(column="status"),
+    # 6.3 数值范围
+    gxe.ExpectColumnValuesToBeBetween(column="product_id", min_value=100, max_value=200),
+    gxe.ExpectColumnValuesToBeBetween(column="price", min_value=200),
+    gxe.ExpectColumnValuesToBeBetween(column="discount", min_value=0.2),
+    gxe.ExpectColumnMeanToBeBetween(column="product_id", min_value=10, max_value=200),
+    # 6.4 集合与成员
+    gxe.ExpectColumnValuesToBeInSet(column="status", value_set=["paid", "pending", "cancelled", "refunded"]),
+    gxe.ExpectColumnValuesToBeInSet(column="payment_method", value_set=["credit_card", "paypal", "bank_transfer", "cash"]),
+    gxe.ExpectColumnValuesToNotBeInSet(column="city", value_set=["Passed", "Failed"]),
+    gxe.ExpectColumnValuesToNotBeInSet(column="status", value_set=["Paid", "pending", "Cancelled", "Refunded"]),
+    # 6.5 字符串相关
+    gxe.ExpectColumnValuesToMatchStrftimeFormat(column="order_date", strftime_format="%Y-%m-%d"),
+    gxe.ExpectColumnValuesToMatchRegex(column="payment_method", regex=r"^.*_.*$"),
+    # 6.6 表级别
+    gxe.ExpectTableRowCountToBeBetween(min_value=25, max_value=45),
+    gxe.ExpectTableColumnCountToBeBetween(min_value=5, max_value=18),
+    # 6.7 日期与时间
+    gxe.ExpectColumnValuesToBeDateutilParseable(column="order_date"),
+    # 6.8 规律
+    gxe.ExpectColumnValuesToBeIncreasing(column="discount"),
+]
+for expectation in expectations:
+    suite.add_expectation(expectation)
 
-# 3.5 字符串相关
-gx_df.expect_column_values_to_match_strftime_format("order_date", "%Y-%m-%d")
-gx_df.expect_column_values_to_match_regex("payment_method", r"^(.*_.*)$")
+# 7. 统一设置输出格式
+# 也可以在实例化期望类时对每个期望单独设置result_format
+# e.g. gxe.ExpectColumnValuesToBeBetween(column="price", min_value=200, result_format="COMPLETE")
+result_format = {
+    "result_format": "COMPLETE", # 输出结果的详细程度，包括BASIC、SUMMARY、COMPLETE
+    "unexpected_index_column_names": ["order_id"], # 返回非期望值的同时返回其对应的order_id列的值
+    "return_unexpected_index_query": True # 返回非期望值的查询语句
+}
+# 注意这里使用了unexpected_index_column_names参数后，输出的result结构会有细微改变
+# partial_unexpected_index_list和unexpected_index_list会从list(int)变为list(dict)
+# 每个dict中包含了order_id列和期望校验列的值，可以理解为主键列
 
-# 3.6 表级别
-# 该规则对同一张表的多次验证也只会输出一条结果
-gx_df.expect_table_row_count_to_be_between(25, 45)
-gx_df.expect_table_column_count_to_be_between(5, 8)
-
-# 3.7 日期与时间
-gx_df.expect_column_values_to_be_dateutil_parseable("order_date")
-
-# 3.8 规律
-gx_df.expect_column_values_to_be_increasing("discount")
-
-# 4. 执行验证
-results = gx_df.validate()
+# 7. 执行数据验证
+validation_results = batch.validate(suite, result_format=result_format)  
 # 通过调用validate()方法来执行上面添加的校验规则的验证并返回校验结果
 # 校验结果是一个类似json的字典对象, 包含了每个期望规则的验证结果
 # 结果中会包含每个期望规则的验证状态、失败的行数、异常值等信息
 
-# 5. 输出结果
-with open(os.path.join(validation_result_dir, "test_result_01.json"), "w", encoding="utf-8") as f:
-    f.write(str(results))
-# 这种校验方式属于GX的简单校验，输出日志中不会有Calculating Metrics等信息
+# 8. 保存验证结果到本地JSON文件
+validation_results_dir = os.path.join(os.path.dirname(current_dir), "validation_results")
+with open(os.path.join(validation_results_dir, "validation_results_01.json"), "w") as f:
+    f.write(str(validation_results))

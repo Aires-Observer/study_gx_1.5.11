@@ -50,6 +50,12 @@ class ExpectColumnPairValuesToMeetCompareCondition(ColumnPairMapExpectation):
         expect_column_pair_values_to_meet_compare_condition(column_A="list_price", column_B="sale_price")
         验证list_price的值是否等于sale_price的值
     """
+    column_A: str
+    column_B: str
+    operator: str = "=="
+    mostly: float = 1.0
+    ignore_row_if: str = "either_value_is_missing" 
+
     map_metric = "column_values.pair_values_compare_condition"
     success_keys = ("mostly", "column_A", "column_B", "operator", "ignore_row_if")
     default_kwarg_values = {

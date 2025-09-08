@@ -1,11 +1,6 @@
-import os
-import importlib
-
-current_dir = os.path.dirname(__file__)
-for filename in os.listdir(current_dir):
-    if filename.startswith("expect_") and filename.endswith(".py") and filename != "__init__.py":
-        module_name = os.path.splitext(filename)[0]
-        module = importlib.import_module(f"test_gx.custom_expectations.{module_name}")
-        for attr in dir(module):
-            if attr.startswith("Expect"):
-                globals()[attr] = getattr(module, attr)
+from .expect_column_pair_days_diff_to_meet_condition import ExpectColumnPairDaysDiffToMeetCondition
+from .expect_column_pair_values_to_meet_compare_condition import ExpectColumnPairValuesToMeetCompareCondition
+from .expect_column_values_to_be_specific_day import ExpectColumnValuesToBeSpecificDay
+from .expect_column_values_to_match_date_format import ExpectColumnValuesToMatchDateFormat
+from .expect_column_values_to_meet_date_condition import ExpectColumnValuesToMeetDateCondition
+from .expect_columns_arithmetic_to_equals_result_column import ExpectColumnsArithmeticToEqualsResultColumn

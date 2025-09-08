@@ -56,10 +56,11 @@ class ExpectColumnsArithmeticToEqualsResultColumn(MulticolumnMapExpectation):
         expect_columns_arithmetic_to_equals_result_column(expr="({0}+{1})*{2}-{3}", column_list=["a", "b", "c", "d", "e"], tolerance=1e-4)
         验证 (a + b) * c - d == e，允许等号两边的误差在0.0001内（考虑计算中的浮点精度误差问题）
     """
+    column_list: List[str]
+    expr: str
+    tolerance: float = 1e-2
+    mostly: float = 1.0
+    ignore_row_if: str = "any_value_is_missing"
+
     map_metric = "column_arithmetic_equals_result_column"
     success_keys = ("mostly", "column_list", "expr", "ignore_row_if", "tolerance")
-    default_kwarg_values = {
-        "mostly": 1.0,
-        "ignore_row_if": "any_value_is_missing",
-        "tolerance": 1e-2,
-    }

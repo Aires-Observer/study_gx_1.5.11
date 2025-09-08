@@ -57,12 +57,12 @@ class ExpectColumnValuesToMatchDateFormat(ColumnMapExpectation):
     其他:
         如果需要在result的kwargs中显示参数的值比如date和operator需要显式传入参数而不是使用默认值
     """
+    column: str
+    date_format: str = "YYYY-MM-DD"
+    mostly: float = 1.0
+
     map_metric = "column_values.match_date_format"
     success_keys = ("mostly", "date_format")
-    default_kwarg_values = {
-        "mostly": 1.0,
-        "date_format": "YYYY-MM-DD"
-    }
 
 # # 正则表达式验证日期格式的有效性和日期的合法性
 # # Matching Year YYY: Excludes 0000, supported 8001~9999

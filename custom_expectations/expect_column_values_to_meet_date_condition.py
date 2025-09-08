@@ -54,10 +54,10 @@ class ExpectColumnValuesToMeetDateCondition(ColumnMapExpectation):
         expect_column_values_to_meet_date_condition(column="date_column", date="2024-09-08", operator=">=")
         验证当前列的日期值是否大于等于2024-09-08
     """
+    column: str
+    date: str = pendulum.now("Asia/Hong_Kong").date().to_date_string()
+    operator: str = "=="
+    mostly: float = 1.0
+
     map_metric = "column_values.meet_date_condition"
     success_keys = ("mostly", "date", "operator")
-    default_kwarg_values = {
-        "mostly": 1.0,
-        "date": pendulum.now("Asia/Hong_Kong").date().to_date_string(),
-        "operator": "=="
-    }
