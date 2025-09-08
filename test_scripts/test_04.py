@@ -39,10 +39,3 @@ batch3 = asset3.get_batch(asset3.build_batch_request())
 print("进行校验的batch3:\n", batch3.data.dataframe)
 # 这里从数据源读取所有以_01.csv结尾的文件，这里目录下有两个文件符合条件
 # 但是asset3只会注册返回的第一个符合条件的文件test_data_01.csv
-
-
-# TODO 读取不同的数据源，minio 数据库等
-# TODO 结合expect_column_values_to_not_be_null
-# TODO row_condition的使用
-# TODO 如何让配置不止保存在内存中
-# TODO 如何跨asset校验

@@ -3,7 +3,7 @@ import great_expectations.expectations as gxe
 import os
 
 ###################################
-#   读取本地的CSV文件进行数据验证   #
+#   读取本地的CSV文件进行数据验证  #
 ###################################
 current_dir = os.path.dirname(os.path.realpath(__file__))
 data_folder = os.path.join(os.path.dirname(current_dir), "test_data")

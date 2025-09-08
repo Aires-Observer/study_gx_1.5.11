@@ -1,7 +1,7 @@
 import great_expectations as gx # great_expectations==1.5.11
 
 ###################################
-#   测试自定义期望对Spark的兼容性   #
+#   测试自定义期望对Spark的兼容性  #
 ###################################
 
 import os
@@ -29,7 +29,8 @@ data_asset = data_source.add_csv_asset(name=asset_name, glob_directive="*_02.csv
 
 batch_request = data_asset.build_batch_request()
 batch = data_asset.get_batch(batch_request)
-print("进行校验的batch:\n", batch.data.dataframe.show())
+print("进行校验的batch:")
+batch.data.dataframe.show()
 
 suite_name = "suite_03"
 suite = context.suites.add(gx.ExpectationSuite(name=suite_name))

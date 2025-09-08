@@ -1,0 +1,610 @@
+{
+  "success": false,
+  "results": [
+    {
+      "success": false,
+      "expectation_config": {
+        "type": "expect_column_values_to_match_date_format",
+        "kwargs": {
+          "batch_id": "pandas_source_07-pandas_asset_07",
+          "column": "order_date_x"
+        },
+        "meta": {
+          "Rule": "R0001"
+        },
+        "id": "bcaebc48-de75-4b76-bbd8-57f5c8734ec9",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 30,
+        "unexpected_count": 5,
+        "unexpected_percent": 17.857142857142858,
+        "partial_unexpected_list": [
+          "abc",
+          "2025",
+          "2025-03",
+          "2024 -08-13",
+          "2025/06/03"
+        ],
+        "unexpected_index_column_names": [
+          "index"
+        ],
+        "missing_count": 2,
+        "missing_percent": 6.666666666666667,
+        "unexpected_percent_total": 16.666666666666664,
+        "unexpected_percent_nonmissing": 17.857142857142858,
+        "partial_unexpected_counts": [
+          {
+            "value": "2024 -08-13",
+            "count": 1
+          },
+          {
+            "value": "2025",
+            "count": 1
+          },
+          {
+            "value": "2025-03",
+            "count": 1
+          },
+          {
+            "value": "2025/06/03",
+            "count": 1
+          },
+          {
+            "value": "abc",
+            "count": 1
+          }
+        ],
+        "partial_unexpected_index_list": [
+          {
+            "order_date_x": "abc",
+            "index": 14
+          },
+          {
+            "order_date_x": "2025",
+            "index": 22
+          },
+          {
+            "order_date_x": "2025-03",
+            "index": 23
+          },
+          {
+            "order_date_x": "2024 -08-13",
+            "index": 24
+          },
+          {
+            "order_date_x": "2025/06/03",
+            "index": 28
+          }
+        ],
+        "unexpected_list": [
+          "abc",
+          "2025",
+          "2025-03",
+          "2024 -08-13",
+          "2025/06/03"
+        ],
+        "unexpected_index_list": [
+          {
+            "order_date_x": "abc",
+            "index": 14
+          },
+          {
+            "order_date_x": "2025",
+            "index": 22
+          },
+          {
+            "order_date_x": "2025-03",
+            "index": 23
+          },
+          {
+            "order_date_x": "2024 -08-13",
+            "index": 24
+          },
+          {
+            "order_date_x": "2025/06/03",
+            "index": 28
+          }
+        ],
+        "unexpected_index_query": "df.filter(items=[14, 22, 23, 24, 28], axis=0)"
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    },
+    {
+      "success": false,
+      "expectation_config": {
+        "type": "expect_column_values_to_not_be_null",
+        "kwargs": {
+          "batch_id": "pandas_source_07-pandas_asset_07",
+          "column": "order_date_x",
+          "row_condition": "index > -1",
+          "condition_parser": "pandas"
+        },
+        "meta": {
+          "Rule": "R0001"
+        },
+        "id": "7cfeeea8-36ad-40b8-8d3f-1fb1e06cd108",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 30,
+        "unexpected_count": 2,
+        "unexpected_percent": 6.666666666666667,
+        "partial_unexpected_list": [
+          null,
+          null
+        ],
+        "partial_unexpected_counts": [
+          {
+            "value": null,
+            "count": 2
+          }
+        ],
+        "partial_unexpected_index_list": [
+          {
+            "order_date_x": null,
+            "index": 11
+          },
+          {
+            "order_date_x": null,
+            "index": 12
+          }
+        ],
+        "unexpected_list": [
+          null,
+          null
+        ],
+        "unexpected_index_list": [
+          {
+            "order_date_x": null,
+            "index": 11
+          },
+          {
+            "order_date_x": null,
+            "index": 12
+          }
+        ],
+        "unexpected_index_query": "df.filter(items=[11, 12], axis=0)"
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    },
+    {
+      "success": false,
+      "expectation_config": {
+        "type": "expect_column_values_to_be_specific_day",
+        "kwargs": {
+          "batch_id": "pandas_source_07-pandas_asset_07",
+          "column": "order_date_x",
+          "day_of_week": 1
+        },
+        "meta": {
+          "Rule": "R0002"
+        },
+        "id": "d02d7206-cf8c-4b70-9328-473fc5d7a4bd",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 30,
+        "unexpected_count": 22,
+        "unexpected_percent": 78.57142857142857,
+        "partial_unexpected_list": [
+          "2025-02-26",
+          "2024-10-17",
+          "2025-03-20",
+          "2024-07-30",
+          "2025-03-27",
+          "2025-05-15",
+          "2025-04-30",
+          "2025-04-29",
+          "abc",
+          "2024-08-25",
+          "2024-09-26",
+          "2025-05-16",
+          "2024-09-29",
+          "2025-05-16",
+          "2025-07-15",
+          "2025",
+          "2025-03",
+          "2024 -08-13",
+          "2025-06-10",
+          "2025-07-17"
+        ],
+        "unexpected_index_column_names": [
+          "index"
+        ],
+        "missing_count": 2,
+        "missing_percent": 6.666666666666667,
+        "unexpected_percent_total": 73.33333333333333,
+        "unexpected_percent_nonmissing": 78.57142857142857,
+        "partial_unexpected_counts": [
+          {
+            "value": "2025-05-16",
+            "count": 2
+          },
+          {
+            "value": "2024 -08-13",
+            "count": 1
+          },
+          {
+            "value": "2024-07-30",
+            "count": 1
+          },
+          {
+            "value": "2024-08-25",
+            "count": 1
+          },
+          {
+            "value": "2024-09-26",
+            "count": 1
+          },
+          {
+            "value": "2024-09-29",
+            "count": 1
+          },
+          {
+            "value": "2024-10-17",
+            "count": 1
+          },
+          {
+            "value": "2024-10-22",
+            "count": 1
+          },
+          {
+            "value": "2025",
+            "count": 1
+          },
+          {
+            "value": "2025-02-26",
+            "count": 1
+          },
+          {
+            "value": "2025-03",
+            "count": 1
+          },
+          {
+            "value": "2025-03-20",
+            "count": 1
+          },
+          {
+            "value": "2025-03-27",
+            "count": 1
+          },
+          {
+            "value": "2025-04-29",
+            "count": 1
+          },
+          {
+            "value": "2025-04-30",
+            "count": 1
+          },
+          {
+            "value": "2025-05-15",
+            "count": 1
+          },
+          {
+            "value": "2025-06-10",
+            "count": 1
+          },
+          {
+            "value": "2025-07-15",
+            "count": 1
+          },
+          {
+            "value": "2025-07-17",
+            "count": 1
+          },
+          {
+            "value": "abc",
+            "count": 1
+          }
+        ],
+        "partial_unexpected_index_list": [
+          {
+            "order_date_x": "2025-02-26",
+            "index": 4
+          },
+          {
+            "order_date_x": "2024-10-17",
+            "index": 5
+          },
+          {
+            "order_date_x": "2025-03-20",
+            "index": 6
+          },
+          {
+            "order_date_x": "2024-07-30",
+            "index": 7
+          },
+          {
+            "order_date_x": "2025-03-27",
+            "index": 8
+          },
+          {
+            "order_date_x": "2025-05-15",
+            "index": 9
+          },
+          {
+            "order_date_x": "2025-04-30",
+            "index": 10
+          },
+          {
+            "order_date_x": "2025-04-29",
+            "index": 13
+          },
+          {
+            "order_date_x": "abc",
+            "index": 14
+          },
+          {
+            "order_date_x": "2024-08-25",
+            "index": 15
+          },
+          {
+            "order_date_x": "2024-09-26",
+            "index": 16
+          },
+          {
+            "order_date_x": "2025-05-16",
+            "index": 17
+          },
+          {
+            "order_date_x": "2024-09-29",
+            "index": 18
+          },
+          {
+            "order_date_x": "2025-05-16",
+            "index": 20
+          },
+          {
+            "order_date_x": "2025-07-15",
+            "index": 21
+          },
+          {
+            "order_date_x": "2025",
+            "index": 22
+          },
+          {
+            "order_date_x": "2025-03",
+            "index": 23
+          },
+          {
+            "order_date_x": "2024 -08-13",
+            "index": 24
+          },
+          {
+            "order_date_x": "2025-06-10",
+            "index": 25
+          },
+          {
+            "order_date_x": "2025-07-17",
+            "index": 26
+          }
+        ],
+        "unexpected_list": [
+          "2025-02-26",
+          "2024-10-17",
+          "2025-03-20",
+          "2024-07-30",
+          "2025-03-27",
+          "2025-05-15",
+          "2025-04-30",
+          "2025-04-29",
+          "abc",
+          "2024-08-25",
+          "2024-09-26",
+          "2025-05-16",
+          "2024-09-29",
+          "2025-05-16",
+          "2025-07-15",
+          "2025",
+          "2025-03",
+          "2024 -08-13",
+          "2025-06-10",
+          "2025-07-17",
+          "2024-10-22",
+          "2025/06/03"
+        ],
+        "unexpected_index_list": [
+          {
+            "order_date_x": "2025-02-26",
+            "index": 4
+          },
+          {
+            "order_date_x": "2024-10-17",
+            "index": 5
+          },
+          {
+            "order_date_x": "2025-03-20",
+            "index": 6
+          },
+          {
+            "order_date_x": "2024-07-30",
+            "index": 7
+          },
+          {
+            "order_date_x": "2025-03-27",
+            "index": 8
+          },
+          {
+            "order_date_x": "2025-05-15",
+            "index": 9
+          },
+          {
+            "order_date_x": "2025-04-30",
+            "index": 10
+          },
+          {
+            "order_date_x": "2025-04-29",
+            "index": 13
+          },
+          {
+            "order_date_x": "abc",
+            "index": 14
+          },
+          {
+            "order_date_x": "2024-08-25",
+            "index": 15
+          },
+          {
+            "order_date_x": "2024-09-26",
+            "index": 16
+          },
+          {
+            "order_date_x": "2025-05-16",
+            "index": 17
+          },
+          {
+            "order_date_x": "2024-09-29",
+            "index": 18
+          },
+          {
+            "order_date_x": "2025-05-16",
+            "index": 20
+          },
+          {
+            "order_date_x": "2025-07-15",
+            "index": 21
+          },
+          {
+            "order_date_x": "2025",
+            "index": 22
+          },
+          {
+            "order_date_x": "2025-03",
+            "index": 23
+          },
+          {
+            "order_date_x": "2024 -08-13",
+            "index": 24
+          },
+          {
+            "order_date_x": "2025-06-10",
+            "index": 25
+          },
+          {
+            "order_date_x": "2025-07-17",
+            "index": 26
+          },
+          {
+            "order_date_x": "2024-10-22",
+            "index": 27
+          },
+          {
+            "order_date_x": "2025/06/03",
+            "index": 28
+          }
+        ],
+        "unexpected_index_query": "df.filter(items=[4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28], axis=0)"
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    },
+    {
+      "success": false,
+      "expectation_config": {
+        "type": "expect_column_values_to_not_be_null",
+        "kwargs": {
+          "batch_id": "pandas_source_07-pandas_asset_07",
+          "column": "order_date_x",
+          "row_condition": "index > -2",
+          "condition_parser": "pandas"
+        },
+        "meta": {
+          "Rule": "R0002"
+        },
+        "id": "20856e6d-111c-492c-8df8-ede052cc52a1",
+        "severity": "critical"
+      },
+      "result": {
+        "element_count": 30,
+        "unexpected_count": 2,
+        "unexpected_percent": 6.666666666666667,
+        "partial_unexpected_list": [
+          null,
+          null
+        ],
+        "partial_unexpected_counts": [
+          {
+            "value": null,
+            "count": 2
+          }
+        ],
+        "partial_unexpected_index_list": [
+          {
+            "order_date_x": null,
+            "index": 11
+          },
+          {
+            "order_date_x": null,
+            "index": 12
+          }
+        ],
+        "unexpected_list": [
+          null,
+          null
+        ],
+        "unexpected_index_list": [
+          {
+            "order_date_x": null,
+            "index": 11
+          },
+          {
+            "order_date_x": null,
+            "index": 12
+          }
+        ],
+        "unexpected_index_query": "df.filter(items=[11, 12], axis=0)"
+      },
+      "meta": {},
+      "exception_info": {
+        "raised_exception": false,
+        "exception_traceback": null,
+        "exception_message": null
+      }
+    }
+  ],
+  "suite_name": "pandas_suite_07",
+  "suite_parameters": {},
+  "statistics": {
+    "evaluated_expectations": 4,
+    "successful_expectations": 0,
+    "unsuccessful_expectations": 4,
+    "success_percent": 0.0
+  },
+  "meta": {
+    "great_expectations_version": "1.5.11",
+    "batch_spec": {
+      "path": "D:\\Learning Hub\\study_gx_1.5.11\\test_data\\test_data_02.csv",
+      "reader_method": "read_csv",
+      "reader_options": {}
+    },
+    "batch_markers": {
+      "ge_load_time": "20250908T083548.713382Z",
+      "pandas_data_fingerprint": "8b3c607e783cb4fe6ef65ee78ade9fbb"
+    },
+    "active_batch_definition": {
+      "datasource_name": "pandas_source_07",
+      "data_connector_name": "fluent",
+      "data_asset_name": "pandas_asset_07",
+      "batch_identifiers": {
+        "path": "test_data_02.csv"
+      },
+      "batching_regex": "(?P<path>.*)"
+    }
+  },
+  "id": null
+}
