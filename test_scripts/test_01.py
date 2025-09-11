@@ -1,5 +1,6 @@
 import great_expectations as gx # great_expectations==1.5.11
 import great_expectations.expectations as gxe
+from great_expectations import ExpectationSuite
 import os
 
 ###################################
@@ -32,7 +33,7 @@ print("进行校验的batch:\n", batch.data.dataframe.head())
 
 # 5. 创建期望套件
 suite_name = "suite_01"
-suite = context.suites.add(gx.ExpectationSuite(name=suite_name))
+suite: ExpectationSuite = context.suites.add(gx.ExpectationSuite(name=suite_name))
 
 # 6. 向套件添加多种期望，这里演示部分内置期望，可用期望可以在gxe模块中找到
 # 可以单独对每个期望设置result_format, 默认是"BASIC"

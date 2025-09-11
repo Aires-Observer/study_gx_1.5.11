@@ -79,3 +79,4 @@ print("解析后的 Spark 结果:\n", spark_result_df)
 
 # TODO 测试读取不同的数据源，minio/数据库等
 # TODO 能否跨asset校验
+# TODO 自定义其他种类的期望
